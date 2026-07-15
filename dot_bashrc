@@ -1,0 +1,29 @@
+#
+# ~/.bashrc
+#
+
+# exit if noninteractive
+[[ $- != *i* ]] && return
+
+# aliases
+
+## default aliases
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+
+## personal aliases
+
+### sway
+alias gss='grim -g "$(slurp)" "$(date +%Y-%m-%d_%H-%M-%S).png"'
+alias gssc='grim -g "$(slurp)" - | wl-copy --type image/png'
+
+# prompt
+PS1='[\u@\h \W]\$ '
+
+# path
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+
+[ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env" # ghcup-env
+
